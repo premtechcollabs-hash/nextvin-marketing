@@ -1,0 +1,103 @@
+---
+// Header component with smooth navigation indicator and active link detection
+---
+
+<header class="fixed w-full bg-brand-black/95 backdrop-blur-sm shadow-md z-50 border-b border-brand-border">
+  <div class="container mx-auto flex items-center justify-between py-4 px-6">
+    <!-- Logo on Far Left -->
+    <a href="/" class="text-3xl font-bold text-white tracking-tight shrink-0 font-display transition-transform hover:scale-105">
+      NEXTVIN
+    </a>
+
+    <!-- Navigation Links and Actions aligned towards the right -->
+    <div class="flex items-center space-x-8 ml-auto">
+      <nav class="hidden md:flex items-center space-x-6">
+        <a href="/" class="nav-link text-brand-gray text-sm font-medium py-1">Home</a>
+        <a href="/about/" class="nav-link text-brand-gray text-sm font-medium py-1">About</a>
+        <a href="/services/" class="nav-link text-brand-gray text-sm font-medium py-1">Services</a>
+        <a href="/industries/" class="nav-link text-brand-gray text-sm font-medium py-1">Industries</a>
+        <a href="/packages/" class="nav-link text-brand-gray text-sm font-medium py-1">Packages</a>
+        <a href="/contact/" class="nav-link text-brand-gray text-sm font-medium py-1">Contact</a>
+      </nav>
+
+      <div class="flex items-center space-x-4">
+        <a
+          href="/contact/"
+          class="btn-primary text-sm py-2 px-4 hidden sm:inline-flex active:scale-95 transition-transform"
+        >
+          LET'S TALK
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden text-white p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue rounded-lg transition-transform active:scale-95"
+          aria-label="Toggle Mobile Menu"
+          aria-expanded="false"
+        >
+          <svg id="menu-icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="close-icon" class="hidden" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-b border-brand-border px-6 py-6 space-y-4">
+    <nav class="flex flex-col space-y-3">
+      <a href="/" class="text-brand-gray hover:text-white text-lg font-medium transition-colors">Home</a>
+      <a href="/about/" class="text-brand-gray hover:text-white text-lg font-medium transition-colors">About</a>
+      <a href="/services/" class="text-brand-gray hover:text-white text-lg font-medium transition-colors">Services</a>
+      <a href="/industries/" class="text-brand-gray hover:text-white text-lg font-medium transition-colors">Industries</a>
+      <a href="/packages/" class="text-brand-gray hover:text-white text-lg font-medium transition-colors">Packages</a>
+      <a href="/contact/" class="text-brand-gray hover:text-white text-lg font-medium transition-colors">Contact</a>
+    </nav>
+    <div class="pt-4 border-t border-brand-border flex flex-col sm:flex-row gap-3">
+      <a href="/contact/" class="btn-primary text-center py-2.5 px-4 active:scale-95 transition-transform">LET'S TALK</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  function initHeaderNav() {
+    const currentPath = window.location.pathname;
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    navLinks.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (href === currentPath || (href !== '/' && currentPath.startsWith(href))) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+
+      // Add click feedback scale effect
+      link.addEventListener('click', () => {
+        (link as HTMLElement).style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          (link as HTMLElement).style.transform = 'scale(1)';
+        }, 150);
+      });
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    menuBtn?.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', (!isExpanded).toString());
+      mobileMenu?.classList.toggle('hidden');
+      menuIcon?.classList.toggle('hidden');
+      closeIcon?.classList.toggle('hidden');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initHeaderNav);
+  document.addEventListener('astro:page-load', initHeaderNav);
+</script>

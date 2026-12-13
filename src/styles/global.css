@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Space Grotesk', 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --color-brand-black: #090B10;
+  --color-brand-dark: #11141C;
+  --color-brand-gray: #A7AFBD;
+  --color-brand-blue: #236BFF;
+  --color-brand-blue-hover: #4786FF;
+  --color-brand-border: #252B38;
+  --color-brand-muted: #171C27;
+}
+
+/* Alias variables for backwards compatibility with existing CSS that uses --brand-* */
+:root {
+  --brand-black: #090B10;
+  --brand-dark: #11141C;
+  --brand-gray: #A7AFBD;
+  --brand-blue: #236BFF;
+  --brand-blue-hover: #4786FF;
+  --brand-border: #252B38;
+  --brand-muted: #171C27;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 2.5s ease-in-out infinite;
+}
+
+@keyframes floatWhatsApp {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-whatsapp {
+  animation: floatWhatsApp 2.2s ease-in-out infinite;
+}
+
+@keyframes floatChatbot {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-chatbot {
+  animation: floatChatbot 2s ease-in-out infinite;
+}
+
+/* Scroll Reveal & Background Glow Animations */
+@keyframes pulseGradient {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.08);
+  }
+}
+
+.bg-gradient-glow {
+  animation: pulseGradient 8s ease-in-out infinite;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Header Navigation & Smooth Scroll Offset */
+section, h1, h2, h3 {
+  scroll-margin-top: 100px;
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-brand-blue);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link.active::after,
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: #fff;
+  text-shadow: 0 0 12px rgba(35, 107, 255, 0.5);
+}
+
+@layer utilities {
+  .bg-brand-black { background-color: var(--color-brand-black); }
+  .bg-brand-dark { background-color: var(--color-brand-dark); }
+  .bg-brand-blue { background-color: var(--color-brand-blue); }
+  .bg-brand-blue-hover:hover { background-color: var(--color-brand-blue-hover); }
+  .text-brand-gray { color: var(--color-brand-gray); }
+  .text-brand-blue { color: var(--color-brand-blue); }
+  .text-brand-blue-hover:hover { color: var(--color-brand-blue-hover); }
+  .border-brand-border { border-color: var(--color-brand-border); }
+  .rounded-2xl { border-radius: 0.75rem; }
+  .line-clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 18.67px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--color-brand-gray);
+    background-color: var(--color-brand-black);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #fff;
+    line-height: 1.2;
+    margin: 0 0 1rem 0;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    margin-bottom: 1.25rem;
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    margin-bottom: 1rem;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background-color: var(--color-brand-blue);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-family: var(--font-display);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px rgba(35, 107, 255, 0.3);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-brand-blue-hover);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(35, 107, 255, 0.5);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-brand-blue);
+    border: 2px solid var(--color-brand-blue);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-family: var(--font-display);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-brand-blue-hover);
+    color: #fff;
+    border-color: var(--color-brand-blue-hover);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(35, 107, 255, 0.3);
+  }
+
+  .btn-outline:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-outline:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+
+  .card {
+    background-color: var(--color-brand-dark);
+    border: 1px solid var(--color-brand-border);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(35, 107, 255, 0.4);
+    box-shadow: 0 12px 30px rgba(35, 107, 255, 0.15), 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .card:focus-within {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary,
+    .btn-outline,
+    .card,
+    .animate-float-gentle,
+    .animate-float-whatsapp,
+    .animate-float-chatbot,
+    .bg-gradient-glow,
+    .reveal-on-scroll,
+    .nav-link::after,
+    * {
+      transition-duration: 0.1s !important;
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}

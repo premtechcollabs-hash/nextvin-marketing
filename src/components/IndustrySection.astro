@@ -1,0 +1,71 @@
+---
+const industries = [
+  {
+    id: '1',
+    name: 'Fitness & Gyms',
+    description: 'Gym lead generation, membership acquisition campaigns, trial offers, transformation creatives and fitness reels.',
+    href: '/industries/fitness-marketing/',
+  },
+  {
+    id: '2',
+    name: 'Restaurants & Cafés',
+    description: 'Food reels, menu promotional creatives, local awareness campaigns, combo offers and discount campaigns.',
+    href: '/industries/restaurant-marketing/',
+  },
+  {
+    id: '3',
+    name: 'Healthcare & Clinics',
+    description: 'Healthcare social media strategy, educational content, trust-building content and appointment enquiry strategy.',
+    href: '/industries/healthcare-marketing/',
+  },
+  {
+    id: '4',
+    name: 'Retail & Local Businesses',
+    description: 'Local business marketing, store promotion campaigns, product creatives and Google Business Profile optimization.',
+    href: '/industries/retail-marketing/',
+  },
+  {
+    id: '5',
+    name: 'E-commerce',
+    description: 'Performance marketing, product ad creatives, shopping campaigns, retention strategies and conversion rate optimization.',
+    href: '/industries/ecommerce-marketing/',
+  },
+  {
+    id: '6',
+    name: 'Startups & New Brands',
+    description: 'Brand positioning, market entry strategy, paid advertising funnels and growth consulting.',
+    href: '/industries/startup-marketing/',
+  },
+];
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  {industries.map((ind) => (
+    <article
+      class="card border border-brand-border hover:border-brand-blue transition-all duration-300 flex flex-col justify-between"
+    >
+      <div>
+        <h3 class="font-bold text-lg mb-3 text-white">{ind.name}</h3>
+        <p class="text-brand-gray text-sm mb-6 line-clamp-3">{ind.description}</p>
+      </div>
+      <a
+        href={ind.href}
+        class="inline-flex items-center gap-2 text-brand-blue hover:text-brand-blue-hover font-medium transition-colors text-sm"
+      >
+        Find Your Industry Solution
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </article>
+  ))}
+</div>

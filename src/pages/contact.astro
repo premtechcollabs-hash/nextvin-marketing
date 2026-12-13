@@ -1,0 +1,314 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact Us - Nextvin Marketing Solutions" description="Contact Nextvin Marketing Solutions for inquiries, consultations, and partnership opportunities.">
+  <section class="py-20 pt-32">
+    <div class="container mx-auto px-6 max-w-4xl">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white text-center font-display">
+        Get In Touch
+      </h1>
+      <p class="text-brand-gray text-lg mb-12 text-center max-w-2xl mx-auto">
+        Tell us about your business, your goals and the challenges you want to solve.
+        Let's explore how Nextvin can support your next stage of growth.
+      </p>
+
+      <!-- Success Notification Banner (hidden by default) -->
+      <div id="form-success" class="hidden mb-8 p-6 bg-brand-dark border border-brand-blue rounded-xl text-center">
+        <h3 class="text-xl font-bold text-white mb-2 font-display">Thank You for Reaching Out!</h3>
+        <p class="text-brand-gray text-sm">We have received your inquiry and will get back to you within 24 hours.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+        <div class="card border border-brand-border p-6 md:p-8">
+          <form id="contact-form" class="space-y-6" action="#" method="POST" novalidate>
+            <input type="hidden" id="campaign-input" name="campaign_id" value="" />
+
+            <div>
+              <label for="full_name" class="block text-sm font-medium text-brand-gray mb-2">
+                Full Name <span class="text-brand-blue" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                required
+                autocomplete="name"
+                placeholder="Enter your full name"
+                class="w-full h-12 px-4 border border-brand-border rounded-lg bg-brand-dark text-white placeholder-brand-gray/50 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all"
+              />
+              <p class="mt-1 text-xs text-red-400 hidden" id="error-full_name">Please enter your full name.</p>
+            </div>
+
+            <div>
+              <label for="business_name" class="block text-sm font-medium text-brand-gray mb-2">
+                Business Name <span class="text-brand-blue" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="business_name"
+                name="business_name"
+                required
+                autocomplete="organization"
+                placeholder="Enter your business or brand name"
+                class="w-full h-12 px-4 border border-brand-border rounded-lg bg-brand-dark text-white placeholder-brand-gray/50 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all"
+              />
+              <p class="mt-1 text-xs text-red-400 hidden" id="error-business_name">Please enter your business name.</p>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-brand-gray mb-2">
+                Email Address <span class="text-brand-blue" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="name@business.com"
+                class="w-full h-12 px-4 border border-brand-border rounded-lg bg-brand-dark text-white placeholder-brand-gray/50 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all"
+              />
+              <p class="mt-1 text-xs text-red-400 hidden" id="error-email">Please enter a valid email address.</p>
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-medium text-brand-gray mb-2">
+                Phone / WhatsApp <span class="text-brand-blue" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                autocomplete="tel"
+                placeholder="+91 XXXXX XXXXX"
+                class="w-full h-12 px-4 border border-brand-border rounded-lg bg-brand-dark text-white placeholder-brand-gray/50 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all"
+              />
+              <p class="mt-1 text-xs text-red-400 hidden" id="error-phone">Please enter a valid phone number.</p>
+            </div>
+
+            <div>
+              <label for="service" class="block text-sm font-medium text-brand-gray mb-2">
+                Service Interested In <span class="text-brand-blue" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="service"
+                name="service"
+                required
+                class="w-full h-12 px-4 border border-brand-border rounded-lg bg-brand-dark text-white focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all"
+              >
+                <option value="" disabled selected>Select service</option>
+                <option value="paid-advertising">Paid Advertising</option>
+                <option value="social-media-marketing">Social Media Marketing</option>
+                <option value="content-marketing">Content Marketing</option>
+                <option value="influencer-marketing">Influencer Marketing</option>
+                <option value="ad-creatives">Ad Creatives & Design</option>
+                <option value="video-reels">Video & Reels</option>
+                <option value="growth-strategy">Growth Strategy</option>
+                <option value="business-support">Business Marketing Support</option>
+                <option value="offline-marketing">Offline Marketing</option>
+                <option value="other">Other</option>
+              </select>
+              <p class="mt-1 text-xs text-red-400 hidden" id="error-service">Please select a service.</p>
+            </div>
+
+            <div>
+              <label for="industry" class="block text-sm font-medium text-brand-gray mb-2">
+                Industry <span class="text-brand-blue" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="industry"
+                name="industry"
+                required
+                class="w-full h-12 px-4 border border-brand-border rounded-lg bg-brand-dark text-white focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all"
+              >
+                <option value="" disabled selected>Select industry</option>
+                <option value="startup">Startup</option>
+                <option value="restaurant">Restaurant / Café</option>
+                <option value="fitness">Fitness / Gym</option>
+                <option value="healthcare">Healthcare / Clinic</option>
+                <option value="retail">Retail</option>
+                <option value="ecommerce">E-commerce</option>
+                <option value="professional-services">Professional Services</option>
+                <option value="other">Other</option>
+              </select>
+              <p class="mt-1 text-xs text-red-400 hidden" id="error-industry">Please select an industry.</p>
+            </div>
+
+            <div>
+              <label for="budget" class="block text-sm font-medium text-brand-gray mb-2">
+                Budget Range <span class="text-brand-blue" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="budget"
+                name="budget"
+                required
+                class="w-full h-12 px-4 border border-brand-border rounded-lg bg-brand-dark text-white focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all"
+              >
+                <option value="" disabled selected>Select budget</option>
+                <option value="below-3000">Below ₹3,000</option>
+                <option value="3000-10000">₹3,000–₹10,000</option>
+                <option value="10000-25000">₹10,000–₹25,000</option>
+                <option value="25000-50000">₹25,000–₹50,000</option>
+                <option value="50000-plus">₹50,000+</option>
+                <option value="not-sure">Not Sure Yet</option>
+              </select>
+              <p class="mt-1 text-xs text-red-400 hidden" id="error-budget">Please select a budget range.</p>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-brand-gray mb-2">
+                Message <span class="text-brand-blue" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows="4"
+                placeholder="Tell us about your project goals and objectives..."
+                class="w-full p-4 border border-brand-border rounded-lg bg-brand-dark text-white placeholder-brand-gray/50 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all resize-y"
+              ></textarea>
+              <p class="mt-1 text-xs text-red-400 hidden" id="error-message">Please enter a message.</p>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <input
+                type="checkbox"
+                id="privacy"
+                name="privacy"
+                class="h-5 w-5 rounded border-brand-border text-brand-blue focus:ring-brand-blue bg-brand-dark mt-0.5"
+                required
+              />
+              <label for="privacy" class="text-sm text-brand-gray cursor-pointer">
+                I agree that Nextvin Marketing Solutions will process my data according to their Privacy Policy. <span class="text-brand-blue" aria-hidden="true">*</span>
+              </label>
+            </div>
+            <p class="mt-1 text-xs text-red-400 hidden" id="error-privacy">You must agree to the privacy policy.</p>
+
+            <button
+              type="submit"
+              class="btn-primary w-full py-3.5 px-8 text-center cursor-pointer font-display tracking-wider"
+            >
+              SUBMIT INQUIRY
+            </button>
+          </form>
+        </div>
+
+        <div class="space-y-6">
+          <div class="card border border-brand-border p-6 md:p-8">
+            <h3 class="text-xl font-bold text-white mb-4 font-display">Direct Contact</h3>
+            <p class="text-brand-gray mb-6 leading-relaxed text-sm">
+              Have questions or want to discuss a custom campaign? Reach out directly via email, phone, or WhatsApp.
+            </p>
+            <div class="space-y-3 text-brand-gray text-sm">
+              <p><strong>Email:</strong> support@nextvinmarketingsolutions.in</p>
+              <p><strong>Phone / WhatsApp:</strong> +91 7288993594</p>
+              <p><strong>Location:</strong> Andhra Pradesh, India</p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-brand-border flex flex-wrap gap-4 text-sm">
+              <a
+                href="https://www.instagram.com/nextvinmarketingsolutions"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-brand-gray hover:text-brand-blue transition-colors font-medium"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://wa.me/917288993594?text=Hello%20Nextvin%20Team%2C%20I%20am%20interested%20in%20your%20marketing%20services."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-brand-gray hover:text-green-400 transition-colors font-medium"
+              >
+                WhatsApp
+              </a>
+              <a
+                href="mailto:support@nextvinmarketingsolutions.in"
+                class="text-brand-gray hover:text-brand-blue transition-colors font-medium"
+              >
+                Email
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { supabase } from '../lib/supabase';
+
+    // Parse URL query params for campaign attribution
+    const urlParams = new URLSearchParams(window.location.search);
+    const campaignId = urlParams.get('campaign');
+    if (campaignId) {
+      const campInput = document.getElementById('campaign-input') as HTMLInputElement;
+      if (campInput) campInput.value = campaignId;
+    }
+
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const successBanner = document.getElementById('form-success');
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let isValid = true;
+
+      const fields = ['full_name', 'business_name', 'email', 'phone', 'service', 'industry', 'budget', 'message'];
+      fields.forEach((fieldId) => {
+        const input = document.getElementById(fieldId) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+        const errorEl = document.getElementById(`error-${fieldId}`);
+        if (!input || !input.value.trim()) {
+          isValid = false;
+          errorEl?.classList.remove('hidden');
+          input?.classList.add('border-red-500');
+        } else {
+          errorEl?.classList.add('hidden');
+          input?.classList.remove('border-red-500');
+        }
+      });
+
+      const privacyCheckbox = document.getElementById('privacy') as HTMLInputElement;
+      const privacyError = document.getElementById('error-privacy');
+      if (!privacyCheckbox?.checked) {
+        isValid = false;
+        privacyError?.classList.remove('hidden');
+      } else {
+        privacyError?.classList.add('hidden');
+      }
+
+      if (isValid) {
+        const formData = {
+          full_name: (document.getElementById('full_name') as HTMLInputElement).value,
+          business_name: (document.getElementById('business_name') as HTMLInputElement).value,
+          email: (document.getElementById('email') as HTMLInputElement).value,
+          phone: (document.getElementById('phone') as HTMLInputElement).value,
+          service: (document.getElementById('service') as HTMLSelectElement).value,
+          industry: (document.getElementById('industry') as HTMLSelectElement).value,
+          budget: (document.getElementById('budget') as HTMLSelectElement).value,
+          message: (document.getElementById('message') as HTMLTextAreaElement).value,
+          campaign_id: campaignId || null,
+          created_at: new Date().toISOString()
+        };
+
+        try {
+          // Attempt insertion into Supabase inquiries table
+          const { error } = await supabase.from('inquiries').insert([formData]);
+          if (error) {
+            console.error('Supabase insert warning:', error);
+          }
+        } catch (err) {
+          console.error('Submission error:', err);
+        }
+
+        // Set 30-day enquiry suppression in localStorage
+        localStorage.setItem('nextvin_enquiry_success', Date.now().toString());
+
+        form.classList.add('hidden');
+        successBanner?.classList.remove('hidden');
+        successBanner?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  </script>
+</Layout>

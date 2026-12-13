@@ -1,0 +1,73 @@
+---
+const services = [
+  {
+    id: '1',
+    name: 'Paid Advertising & Performance Marketing',
+    description: 'Meta Ads, Facebook Ads, Instagram Ads, Google Search Ads, Google Display Ads, YouTube Ads, LinkedIn Ads',
+    href: '/services/paid-advertising/',
+  },
+  {
+    id: '2',
+    name: 'Social Media Marketing',
+    description: 'Social media management, Instagram management, Facebook management, profile optimization, content posting, reels publishing, analytics',
+    href: '/services/social-media-marketing/',
+  },
+  {
+    id: '3',
+    name: 'Content Marketing & Creative',
+    description: 'Content strategy, content calendar, blog writing, SEO content, article writing, reel scripts, video scripts, brand storytelling',
+    href: '/services/content-marketing/',
+  },
+  {
+    id: '4',
+    name: 'Influencer Marketing',
+    description: 'Influencer research, local influencer discovery, niche creator discovery, outreach, collaboration coordination, performance tracking',
+    href: '/services/influencer-marketing/',
+  },
+  {
+    id: '5',
+    name: 'Video & Reels',
+    description: 'Instagram Reels editing, short-form video editing, video advertisements, transitions, captions, subtitle synchronization, hook development, CTA integration',
+    href: '/services/video-reels/',
+  },
+  {
+    id: '6',
+    name: 'Growth Strategy & Conversion',
+    description: 'Marketing strategy, marketing audits, competitor analysis, audience research, brand positioning, offer development, customer journey mapping, conversion optimization',
+    href: '/services/growth-strategy/',
+  },
+];
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  {services.map((service) => (
+    <article
+      class="card hover:border-brand-blue transition-all duration-300 flex flex-col justify-between"
+    >
+      <div>
+        <h3 class="font-bold text-lg mb-3 text-white">{service.name}</h3>
+        <p class="text-brand-gray text-sm mb-6 line-clamp-3">
+          {service.description}
+        </p>
+      </div>
+      <a
+        href={service.href}
+        class="inline-flex items-center gap-2 text-brand-blue hover:text-brand-blue-hover font-medium transition-colors text-sm"
+      >
+        Explore Service
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </article>
+  ))}
+</div>

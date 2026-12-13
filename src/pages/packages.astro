@@ -1,0 +1,112 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const packages = [
+  {
+    id: '1',
+    name: 'Quick Creative',
+    range: '₹499–₹2,999',
+    cta: 'GET A CREATIVE PACK.',
+    inclusions: [
+      'Static ad creatives',
+      'Promotional posters',
+      'Creative packs',
+      'Carousel designs',
+      'Basic reel editing',
+      'Short video edits',
+      'Captions',
+      'Ad copy',
+    ],
+  },
+  {
+    id: '2',
+    name: 'Starter Presence',
+    range: '₹5,000–₹10,000 per month',
+    cta: 'BUILD YOUR ONLINE PRESENCE.',
+    inclusions: [
+      'Social media management',
+      'Content calendar',
+      'Social media posts',
+      'Basic content creation',
+      'Caption writing',
+      'Basic engagement support',
+      'Monthly reporting',
+    ],
+  },
+  {
+    id: '3',
+    name: 'Growth Marketing',
+    range: '₹10,000–₹25,000 per month',
+    cta: 'START GROWING.',
+    inclusions: [
+      'Social media marketing',
+      'Content creation',
+      'Reels',
+      'Paid advertising management',
+      'Lead generation strategy',
+      'Campaign optimization',
+      'Performance monitoring',
+      'Reporting',
+    ],
+  },
+  {
+    id: '4',
+    name: 'Full-Service Marketing',
+    range: '₹30,000–₹50,000+ per month',
+    cta: 'DISCUSS A CUSTOM PLAN.',
+    inclusions: [
+      'Marketing strategy',
+      'Paid advertising',
+      'Social media management',
+      'Content marketing',
+      'Ad creatives',
+      'Short-form video',
+      'Lead funnel strategy',
+      'Conversion optimization',
+      'Analytics',
+      'Reporting',
+    ],
+  },
+];
+---
+
+<Layout title="Packages & Pricing - Nextvin Marketing Solutions" description="Explore our 4 main marketing packages with indicative pricing ranges.">
+  <section class="py-20 pt-32">
+    <div class="container mx-auto px-6 max-w-5xl">
+      <h1 class="text-4xl md:text-5xl font-bold mb-8 text-white text-center">
+        Packages & Pricing
+      </h1>
+      <p class="text-brand-gray text-lg mb-12 text-center max-w-2xl mx-auto">
+        Choose the package that best fits your business needs. All packages are customizable with a final proposal.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {packages.map((pkg) => (
+          <article
+            key={pkg.id}
+            class="card border border-brand-border hover:border-brand-blue transition-all duration-300"
+          >
+            <div class="p-6">
+              <h3 class="font-bold text-lg mb-4 text-white">{pkg.name}</h3>
+              <p class="text-brand-blue font-semibold text-base mb-6">{pkg.range}</p>
+              <ul class="space-y-2 text-brand-gray text-sm mb-6">
+                {pkg.inclusions.map((incl) => (
+                  <li key={incl} class="flex items-start gap-2">
+                    <span class="text-brand-blue">✓</span>
+                    <span>{incl}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="/contact/"
+                class="inline-flex items-center gap-2 text-brand-blue font-medium transition-colors text-sm hover:text-brand-blue-hover"
+              >
+                {pkg.cta}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

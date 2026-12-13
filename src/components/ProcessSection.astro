@@ -1,0 +1,44 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Discover',
+    description: 'Understand the business and objectives.',
+  },
+  {
+    number: '02',
+    title: 'Strategize',
+    description: 'Develop the marketing approach.',
+  },
+  {
+    number: '03',
+    title: 'Create',
+    description: 'Prepare campaigns, content and creative assets.',
+  },
+  {
+    number: '04',
+    title: 'Execute',
+    description: 'Coordinate digital and offline activities.',
+  },
+  {
+    number: '05',
+    title: 'Optimize',
+    description: 'Review performance and improve the approach.',
+  },
+];
+---
+
+<div class="space-y-6">
+  {steps.map((step) => (
+    <article
+      key={step.number}
+      class="flex items-start gap-4 p-6 bg-brand-dark rounded-xl border border-brand-border"
+    >
+      <span class="font-bold text-3xl text-brand-blue">{step.number}</span>
+      <div>
+        <h3 class="font-bold text-lg text-white mb-2">{step.title}</h3>
+        <p class="text-brand-gray text-sm">{step.description}</p>
+      </div>
+    </article>
+  ))}
+</div>

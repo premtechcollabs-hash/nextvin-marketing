@@ -1,0 +1,96 @@
+---
+const packages = [
+  {
+    id: '1',
+    name: 'Quick Creative',
+    range: '₹499–₹2,999',
+    cta: 'GET A CREATIVE PACK.',
+    inclusions: [
+      'Static ad creatives',
+      'Promotional posters',
+      'Creative packs',
+      'Carousel designs',
+      'Basic reel editing',
+      'Short video edits',
+      'Captions',
+      'Ad copy',
+    ],
+  },
+  {
+    id: '2',
+    name: 'Starter Presence',
+    range: '₹5,000–₹10,000 per month',
+    cta: 'BUILD YOUR ONLINE PRESENCE.',
+    inclusions: [
+      'Social media management',
+      'Content calendar',
+      'Social media posts',
+      'Basic content creation',
+      'Caption writing',
+      'Basic engagement support',
+      'Monthly reporting',
+    ],
+  },
+  {
+    id: '3',
+    name: 'Growth Marketing',
+    range: '₹10,000–₹25,000 per month',
+    cta: 'START GROWING.',
+    inclusions: [
+      'Social media marketing',
+      'Content creation',
+      'Reels',
+      'Paid advertising management',
+      'Lead generation strategy',
+      'Campaign optimization',
+      'Performance monitoring',
+      'Reporting',
+    ],
+  },
+  {
+    id: '4',
+    name: 'Full-Service Marketing',
+    range: '₹30,000–₹50,000+ per month',
+    cta: 'DISCUSS A CUSTOM PLAN.',
+    inclusions: [
+      'Marketing strategy',
+      'Paid advertising',
+      'Social media management',
+      'Content marketing',
+      'Ad creatives',
+      'Short-form video',
+      'Lead funnel strategy',
+      'Conversion optimization',
+      'Analytics',
+      'Reporting',
+    ],
+  },
+];
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  {packages.map((pkg) => (
+    <article
+      class="card border border-brand-border hover:border-brand-blue transition-all duration-300 flex flex-col justify-between"
+    >
+      <div>
+        <h3 class="font-bold text-lg mb-2 text-white">{pkg.name}</h3>
+        <p class="text-brand-blue font-semibold text-base mb-4">{pkg.range}</p>
+        <ul class="space-y-2 text-brand-gray text-sm mb-6">
+          {pkg.inclusions.map((incl) => (
+            <li class="flex items-start gap-2">
+              <span class="text-brand-blue">✓</span>
+              <span>{incl}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <a
+        href="/packages/"
+        class="inline-flex items-center gap-2 text-brand-blue hover:text-brand-blue-hover font-medium transition-colors text-sm mt-4"
+      >
+        {pkg.cta}
+      </a>
+    </article>
+  ))}
+</div>

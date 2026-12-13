@@ -1,0 +1,34 @@
+---
+const CTASection = () => {
+  return (
+    <section className="relative py-24 bg-gradient-to-b from-brand-black via-brand-dark to-brand-gray">
+      <div className="container mx-auto px-6 max-w-3xl text-center">
+        <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+          Your Next Opportunity Starts with a Smarter Marketing Plan.
+        </h2>
+        <p className="text-brand-gray text-lg mb-8 leading-relaxed max-w-xl mx-auto">
+          Tell us about your business, your goals and the challenges you want to solve.
+          Let's explore how Nextvin can support your next stage of growth.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="/contact/"
+            className="btn-primary text-lg py-3 px-8"
+          >
+            DISCUSS YOUR PROJECT.
+          </a>
+          <a
+            href="https://wa.me/917288993594?text=Hello%20Nextvin%20Team%2C%20I%20am%20interested%20in%20your%20marketing%20services."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline text-lg py-3 px-8"
+          >
+            CHAT ON WHATSAPP.
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default CTASection;

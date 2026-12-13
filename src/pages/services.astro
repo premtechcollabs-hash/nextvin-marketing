@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const serviceCategories = [
+  {
+    id: 'paid-advertising',
+    name: 'Paid Advertising & Performance Marketing',
+    description: 'Meta Ads, Facebook Ads, Instagram Ads, Google Search Ads, Google Display Ads, YouTube Ads, LinkedIn Ads. Complete campaign management from strategy to optimization.',
+    subServices: ['Ad account setup', 'Audience research', 'Campaign strategy', 'Funnel planning', 'Ad copywriting', 'Creative development', 'Campaign management', 'A/B testing', 'Retargeting', 'Lead generation', 'WhatsApp lead funnels', 'Conversion tracking', 'Meta Pixel setup', 'Analytics & reporting'],
+    href: '/services/paid-advertising/',
+  },
+  {
+    id: 'social-media-marketing',
+    name: 'Social Media Marketing',
+    description: 'Complete social media management across platforms. Profile optimization, content scheduling, reels publishing, community management, organic growth, and performance analytics.',
+    subServices: ['Social media management', 'Instagram management', 'Facebook management', 'Profile optimization', 'Content scheduling', 'Reels publishing', 'Hashtag strategy', 'Organic growth', 'Community management', 'DM management', 'Trend research', 'Performance insights'],
+    href: '/services/social-media-marketing/',
+  },
+  {
+    id: 'content-marketing',
+    name: 'Content Marketing & Creative',
+    description: 'Strategic content creation and planning. Blog writing, SEO content, reel scripts, video scripts, brand storytelling, campaign content, and creative ideation.',
+    subServices: ['Content strategy', 'Content calendar', 'Blog writing', 'SEO content', 'Article writing', 'Reel scripts', 'Video scripts', 'Hook writing', 'Caption writing', 'Ad copywriting', 'Carousel content', 'Brand storytelling'],
+    href: '/services/content-marketing/',
+  },
+  {
+    id: 'influencer-marketing',
+    name: 'Influencer Marketing & Brand Collaborations',
+    description: 'End-to-end influencer campaign management. Research, outreach, collaboration coordination, campaign planning, content guidelines, and performance tracking.',
+    subServices: ['Influencer research', 'Local influencer discovery', 'Niche creator discovery', 'Outreach & coordination', 'Campaign planning', 'Content guidelines', 'Brand collaboration strategy', 'Affiliate campaigns', 'Giveaway campaigns', 'Performance tracking'],
+    href: '/services/influencer-marketing/',
+  },
+  {
+    id: 'ad-creatives',
+    name: 'Ad Creatives & Design',
+    description: 'High-converting ad creative production. Static creatives, carousel ads, promotional posters, product creatives, video ads, and platform-specific resizing.',
+    subServices: ['Static ad creatives', 'Social media graphics', 'Carousel ads', 'Promotional posters', 'Product creatives', 'Video ad creatives', 'Creative concept development', 'Hook creation', 'Canva design execution'],
+    href: '/services/ad-creatives/',
+  },
+  {
+    id: 'video-reels',
+    name: 'Short-Form Video & Reels',
+    description: 'Professional reel and short-form video editing. Transitions, captions, subtitles, hook development, CTA integration, branding overlays, and thumbnails.',
+    subServices: ['Instagram Reels editing', 'Short-form video editing', 'Video advertisements', 'Video cutting', 'Transitions', 'Captions & subtitles', 'Music synchronization', 'Hook development', 'CTA integration', 'Brands overlays', 'Thumbnail creation'],
+    href: '/services/video-reels/',
+  },
+  {
+    id: 'growth-strategy',
+    name: 'Growth Strategy, Funnels & Conversion',
+    description: 'Strategic marketing consulting. Audits, competitor analysis, brand positioning, customer journey mapping, lead funnel development, landing strategy, and optimization.',
+    subServices: ['Marketing strategy', 'Marketing audits', 'Competitor analysis', 'Audience research', 'Brand positioning', 'Offer development', 'Campaign planning', 'Customer journey mapping', 'Lead funnel development', 'Landing page strategy', 'Conversion optimization', 'Growth consulting'],
+    href: '/services/growth-strategy/',
+  },
+  {
+    id: 'business-support',
+    name: 'Business Marketing Support & Digital Setup',
+    description: 'Essential digital foundation services. Google Business Profile, local SEO, website setup, email marketing, WhatsApp campaigns, automation, CRM integration, analytics, and tracking.',
+    subServices: ['Google Business Profile', 'Local SEO', 'Website setup', 'Landing page setup', 'Email marketing', 'WhatsApp campaigns', 'Lead nurturing', 'CRM integration', 'Google Analytics', 'Meta Pixel', 'Tracking setup', 'Analytics dashboards'],
+    href: '/services/business-support/',
+  },
+];
+
+const offlineServices = [
+  'Outdoor advertising — hoardings and billboards',
+  'Flex banners and promotional banners',
+  'Pamphlets, flyers and brochures',
+  'Newspaper advertising',
+  'Magazine advertising',
+  'Television advertising coordination',
+  'Print advertising',
+  'Business cards and stationery',
+  'Branding and graphic design',
+  'Event and exhibition marketing',
+  'Promotional campaigns and activations',
+  'Vehicle branding',
+  'Retail and in-store promotions',
+  'Local publicity campaigns',
+  'Marketing strategy and campaign planning',
+];
+---
+
+<Layout title="Services - Nextvin Marketing Solutions" description="Explore our complete digital marketing services including paid advertising, social media, content marketing, influencer marketing, video & reels, growth strategy, and offline marketing coordination.">
+  <section class="py-20 pt-32">
+    <div class="container mx-auto px-6 max-w-5xl">
+      <h1 class="text-4xl md:text-5xl font-bold mb-8 text-white text-center">
+        Our Services
+      </h1>
+      <p class="text-brand-gray text-lg mb-12 text-center max-w-2xl mx-auto">
+        Comprehensive digital marketing services designed to drive growth and visibility
+        for businesses across India.
+      </p>
+
+      <div class="space-y-8">
+        <h2 class="text-2xl md:text-3xl font-bold mb-8 text-white">
+          Digital Marketing Services
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {serviceCategories.map((service) => (
+            <article
+              key={service.id}
+              class="card border border-brand-border hover:border-brand-blue transition-all duration-300"
+            >
+              <div class="p-6">
+                <h3 class="font-bold text-lg mb-3 text-white">{service.name}</h3>
+                <p class="text-brand-gray text-sm mb-4 line-clamp-3">{service.description}</p>
+                <details class="text-sm">
+                  <summary class="text-brand-blue font-medium cursor-pointer mb-2">
+                    View Sub-Services
+                  </summary>
+                  <ul class="list-disc list-inside text-brand-gray space-y-1 mt-2">
+                    {service.subServices.map((sub) => (
+                      <li key={sub} class="text-xs">{sub}</li>
+                    ))}
+                  </ul>
+                </details>
+                <a
+                  href={service.href}
+                  class="mt-4 inline-flex items-center gap-2 text-brand-blue font-medium transition-colors text-sm"
+                >
+                  Explore Service
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-16 pt-12 border-t border-brand-border">
+        <h2 class="text-2xl md:text-3xl font-bold mb-8 text-white">
+          Offline & Traditional Marketing
+        </h2>
+        <p class="text-brand-gray text-lg mb-8 max-w-2xl">
+          Nextvin coordinates offline marketing campaigns through external vendors and media partners.
+          We handle the strategy, creative concept, and coordination while production and execution
+          are managed by our trusted partners.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {offlineServices.map((service, index) => (
+            <div
+              key={index}
+              class="p-4 bg-brand-dark rounded-xl border border-brand-border text-sm"
+            >
+              <span class="text-brand-blue mr-2">•</span>
+              <span class="text-brand-gray">{service}</span>
+            </div>
+          ))}
+        </div>
+        <div class="mt-8 text-center">
+          <p class="text-brand-gray text-sm mb-4">
+            Every offline campaign depends on the advertising medium, location, quantity,
+            production requirements and execution costs. Advertising spend, printing charges,
+            vendor fees, influencer fees, and applicable taxes may be additional.
+          </p>
+          <a
+            href="/offline-marketing/"
+            class="btn-primary inline-block"
+          >
+            REQUEST AN OFFLINE MARKETING QUOTATION
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

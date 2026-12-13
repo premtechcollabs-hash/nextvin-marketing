@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import Chatbot from '../components/Chatbot.astro';
+import PromotionalPopup from '../components/PromotionalPopup.astro';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Nextvin Marketing Solutions - Connecting Brands with Opportunities Through Smarter Marketing' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`https://nextvinmarketingsolutions.in${Astro.url.pathname}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`https://nextvinmarketingsolutions.in${Astro.url.pathname}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body class="bg-brand-black text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+    <!-- Animated Background Gradient Lighting -->
+    <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-brand-blue/15 rounded-full blur-[120px] pointer-events-none bg-gradient-glow -z-10"></div>
+    <div class="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[100px] pointer-events-none bg-gradient-glow -z-10" style="animation-delay: 3s;"></div>
+
+    <Header />
+    <main class="flex-1 pt-20">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloating />
+    <Chatbot />
+    <PromotionalPopup />
+
+    <script>
+      function initScrollReveal() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Target sections, headings, cards, lists
+        const elements = document.querySelectorAll('section, h1, h2, h3, p, article, .card');
+        elements.forEach((el, index) => {
+          if (!el.classList.contains('reveal-on-scroll')) {
+            el.classList.add('reveal-on-scroll');
+            // Stagger delay based on index within parent container
+            const staggerDelay = (index % 4) * 0.1;
+            (el as HTMLElement).style.transitionDelay = `${staggerDelay}s`;
+          }
+          observer.observe(el);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', initScrollReveal);
+      document.addEventListener('astro:page-load', initScrollReveal);
+    </script>
+  </body>
+</html>

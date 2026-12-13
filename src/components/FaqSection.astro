@@ -1,0 +1,52 @@
+---
+const faqData = [
+  {
+    question: 'What marketing services does Nextvin offer?',
+    answer: 'Nextvin offers comprehensive digital marketing services including paid advertising (Meta, Google, LinkedIn, YouTube), social media management, content marketing, influencer marketing, ad creatives, short-form video editing, growth strategy and conversion optimization. We also coordinate offline marketing services like outdoor advertising, print advertising, promotional banners, and event marketing.',
+  },
+  {
+    question: 'Do you offer offline marketing services?',
+    answer: 'Yes, Nextvin coordinates offline marketing campaigns through external vendors and media partners. We handle outdoor advertising, print advertising, promotional banners, newspaper and magazine ads, vehicle branding, event marketing, and local publicity campaigns. Please use our quotation request form for offline marketing proposals.',
+  },
+  {
+    question: 'What are Nextvin\'s marketing packages?',
+    answer: 'We offer 4 main packages: Quick Creative (₹499–₹2,999), Starter Presence (₹5,000–₹10,000/month), Growth Marketing (₹10,000–₹25,000/month), and Full-Service Marketing (₹30,000–₹50,000+/month). Each package is customisable based on your business needs.',
+  },
+  {
+    question: 'How do I get started with Nextvin?',
+    answer: 'You can start by exploring our services, packages, and industry-specific marketing solutions. For a custom proposal, please visit our contact page or message us on WhatsApp at +91 7288993594. Our team will help you understand which services and packages are best for your business.',
+  },
+  {
+    question: 'How long does a marketing project take?',
+    answer: 'Project timelines vary based on scope and complexity. Typically, digital advertising campaigns can launch within 1-2 weeks, social media management begins immediately, and comprehensive marketing strategies take 2-4 weeks to fully implement. We provide detailed timelines during the discovery phase.',
+  },
+  {
+    question: 'Do you work with businesses across India?',
+    answer: 'Yes, Nextvin works with businesses throughout India. Our digital marketing services are fully remote and can serve clients anywhere. For offline marketing, we coordinate with local vendors and media partners in different regions.',
+  },
+  {
+    question: 'Can I get individual creative deliverables instead of a package?',
+    answer: 'Yes, absolutely. Our Quick Creative package allows businesses to purchase individual creative services like ad creatives, promotional posters, video edits, and caption writing without committing to a monthly package.',
+  },
+  {
+    question: 'What industries do you specialise in?',
+    answer: 'We have marketing expertise across multiple industries including fitness centers, restaurants and cafés, healthcare clinics, retail businesses, e-commerce stores, startups, and professional services. Each industry has dedicated marketing approaches based on audience and objectives.',
+  },
+];
+---
+
+<div class="space-y-4">
+  <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-white">
+    Frequently Asked Questions
+  </h2>
+  {faqData.map((item, index) => (
+    <details class="card border border-brand-border p-4">
+      <summary class="font-medium text-white cursor-pointer py-2">
+        {item.question}
+      </summary>
+      <p class="text-brand-gray mt-2 pt-2 border-t border-brand-border">
+        {item.answer}
+      </p>
+    </details>
+  ))}
+</div>

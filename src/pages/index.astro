@@ -1,0 +1,229 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServicesCatalogue from '../components/ServicesCatalogue.astro';
+import PackagesSection from '../components/PackagesSection.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import IndustrySection from '../components/IndustrySection.astro';
+import FaqSection from '../components/FaqSection.astro';
+---
+
+<Layout title="Nextvin Marketing Solutions - Connecting Brands with Opportunities Through Smarter Marketing" description="Connecting Brands with Opportunities Through Smarter Marketing">
+  <section class="relative min-h-[90vh] overflow-hidden bg-gradient-to-b from-brand-black to-brand-dark flex items-center justify-center pt-28 pb-20">
+    <div class="absolute inset-0">
+      <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-brand-blue opacity-5 rounded-full blur-lg"></div>
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 w-[400px] h-[600px] bg-brand-blue/20 rounded-full blur-xl"></div>
+    </div>
+
+    <div class="relative container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="text-center lg:text-left">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 text-white font-display">
+          Connecting Brands with Opportunities Through Smarter Marketing.
+        </h1>
+        <p class="text-lg md:text-xl text-brand-gray max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+          We bring digital innovation, creative thinking and traditional marketing together
+          to help businesses build visibility, connect with customers and create new opportunities.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <a
+            href="/contact/"
+            class="btn-primary text-base sm:text-lg py-3 px-6 text-center"
+          >
+            LET'S TALK
+          </a>
+          <a
+            href="/services/"
+            class="btn-outline text-base sm:text-lg py-3 px-6 text-center"
+          >
+            EXPLORE OUR SERVICES
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Side Hero Card (Original Logo Text / Container) -->
+      <div class="flex justify-center items-center">
+        <div class="relative w-full max-w-md p-8 bg-brand-dark/50 backdrop-blur-md rounded-2xl border border-brand-border shadow-2xl flex flex-col items-center justify-center min-h-[320px]">
+          <div class="text-center">
+            <span class="text-4xl sm:text-5xl font-bold text-white font-display tracking-wider block mb-2">NEXTVIN</span>
+            <span class="text-xs sm:text-sm text-brand-gray uppercase tracking-widest block font-medium">MARKETING SOLUTIONS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-brand-dark">
+    <div class="container mx-auto px-6 max-w-3xl text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white font-display">
+        More Than Marketing. A Complete Growth Partner.
+      </h2>
+      <p class="text-brand-gray text-lg mb-6 leading-relaxed">
+        Businesses often need multiple marketing services but end up coordinating with
+        different providers. Nextvin is one coordinated marketing partner for digital
+        campaigns, creative communication, traditional advertising and brand promotion.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container mx-auto px-6 max-w-5xl">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white font-display">
+            Digital Marketing
+          </h2>
+          <p class="text-brand-gray text-lg leading-relaxed mb-6">
+            We coordinate digital campaigns across platforms including paid advertising,
+            social media marketing, content marketing, influencer marketing, video and reels,
+            creative design, growth strategy and marketing technology.
+          </p>
+          <a
+            href="/services/"
+            class="btn-primary text-sm py-2 px-5 inline-block"
+          >
+            Explore Our Marketing Solutions
+          </a>
+        </div>
+        <div class="hidden lg:block">
+          <div class="relative rounded-2xl overflow-hidden h-64" style="background: linear-gradient(135deg, #1a1f36, #090b10)">
+            <div class="absolute inset-0 flex items-center justify-center text-brand-gray">Digital Marketing Campaigns</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center pt-12 border-t border-brand-border">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white font-display">
+            Offline Marketing
+          </h2>
+          <p class="text-brand-gray text-lg leading-relaxed mb-6">
+            Nextvin coordinates relevant offline execution through external printing, media and advertising partners.
+            We handle outdoor advertising, print advertising, promotional banners, newspaper and magazine advertising, retail promotions, vehicle branding, event marketing and local publicity.
+          </p>
+          <a
+            href="/services/"
+            class="btn-primary text-sm py-2 px-5 inline-block"
+          >
+            Request an Offline Marketing Quotation
+          </a>
+        </div>
+        <div class="hidden lg:block">
+          <div class="relative rounded-2xl overflow-hidden h-64" style="background: linear-gradient(135deg, #1a1f36, #090b10)">
+            <div class="absolute inset-0 flex items-center justify-center text-brand-gray">Offline & Traditional Advertising</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-brand-dark">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center text-white font-display">
+        Our Services
+      </h2>
+      <p class="text-brand-gray text-lg mb-12 text-center max-w-2xl mx-auto">
+        We offer comprehensive marketing services designed to drive growth and visibility
+        for businesses across India.
+      </p>
+      <ServicesCatalogue />
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container mx-auto px-6 max-w-5xl text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white font-display">
+        One Agency. Multiple Marketing Possibilities.
+      </h2>
+      <p class="text-brand-gray text-lg leading-relaxed max-w-2xl mx-auto mb-12">
+        Integrated marketing approach with digital and offline coordination,
+        creative-first thinking, business-focused strategy, flexible service engagement,
+        industry-adapted campaigns and transparent communication.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 bg-brand-dark">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center text-white font-display">
+        Industries
+      </h2>
+      <p class="text-brand-gray text-lg mb-12 text-center max-w-2xl mx-auto">
+        Every industry has a different audience, different challenges and different opportunities.
+        We adapt our marketing approach to the way your business operates.
+      </p>
+      <IndustrySection />
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container mx-auto px-6 max-w-3xl text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white font-display">
+        Our Process
+      </h2>
+      <p class="text-brand-gray text-lg mb-12">
+        A simple five-step process to bring your marketing to life.
+      </p>
+      <ProcessSection />
+    </div>
+  </section>
+
+  <section class="py-20 bg-brand-dark">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center text-white font-display">
+        Portfolio
+      </h2>
+      <p class="text-brand-gray text-lg mb-12 text-center max-w-2xl mx-auto">
+        Professional project demonstrations. All projects are conceptual and created
+        for demonstration purposes.
+      </p>
+      <PortfolioSection />
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center text-white font-display">
+        Packages & Pricing
+      </h2>
+      <p class="text-brand-gray text-lg mb-12 text-center max-w-2xl mx-auto">
+        Choose the package that best fits your business needs. All packages are customizable with a final proposal.
+      </p>
+      <PackagesSection />
+    </div>
+  </section>
+
+  <section class="py-20 bg-brand-dark">
+    <div class="container mx-auto px-6 max-w-3xl">
+      <FaqSection />
+    </div>
+  </section>
+
+  <section class="relative py-24 bg-gradient-to-b from-brand-black via-brand-dark to-brand-gray">
+    <div class="container mx-auto px-6 max-w-3xl text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white font-display">
+        Your Next Opportunity Starts with a Smarter Marketing Plan.
+      </h2>
+      <p class="text-brand-gray text-lg mb-8 leading-relaxed max-w-xl mx-auto">
+        Tell us about your business, your goals and the challenges you want to solve.
+        Let's explore how Nextvin can support your next stage of growth.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/contact/"
+          class="btn-primary text-lg py-3 px-8"
+        >
+          DISCUSS YOUR PROJECT.
+        </a>
+        <a
+          href="https://wa.me/917288993594?text=Hello%20Nextvin%20Team%2C%20I%20am%20interested%20in%20your%20marketing%20services."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline text-lg py-3 px-8"
+        >
+          CHAT ON WHATSAPP.
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

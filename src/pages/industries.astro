@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const industries = [
+  {
+    id: 'fitness',
+    name: 'Fitness & Gym Marketing',
+    description: 'Gym lead generation, membership acquisition campaigns, trial membership offers, transformation creatives, fitness reels, local advertising, Meta Ads, WhatsApp enquiry funnels, social media content, and promotional strategy.',
+    services: ['Gym lead generation', 'Membership acquisition', 'Trial membership offers', 'Transformation creatives', 'Fitness reels', 'Local advertising', 'Meta Ads', 'WhatsApp enquiry funnels', 'Social media content', 'Promotional strategy'],
+    href: '/industries/fitness-marketing/',
+  },
+  {
+    id: 'restaurant',
+    name: 'Restaurants, Cafés & Food Businesses',
+    description: 'Food reels, menu promotional creatives, local awareness campaigns, restaurant social media management, combo offers, discount campaigns, local paid advertising, customer engagement, footfall campaign strategy, and food content planning.',
+    services: ['Food reels', 'Menu promotional creatives', 'Local awareness campaigns', 'Social media management', 'Combo offers', 'Discount campaigns', 'Local paid advertising', 'Customer engagement', 'Footfall campaigns', 'Food content planning'],
+    href: '/industries/restaurant-marketing/',
+  },
+  {
+    id: 'healthcare',
+    name: 'Clinics & Healthcare',
+    description: 'Healthcare social media strategy, educational content, trust-building content, doctor-led content planning, local awareness campaigns, appointment enquiry strategy, clinic lead generation, landing page planning, and healthcare marketing creatives.',
+    services: ['Healthcare social media', 'Educational content', 'Trust-building content', 'Doctor-led content', 'Local awareness', 'Appointment enquiries', 'Lead generation', 'Landing page planning', 'Healthcare creatives', 'Platform compliance'],
+    href: '/industries/healthcare-marketing/',
+  },
+  {
+    id: 'retail',
+    name: 'Retail & Local Businesses',
+    description: 'Local business marketing, store promotion campaigns, product creatives, social media management, local lead generation, promotional offers, paid advertising, brand visibility, Google Business Profile optimization, and campaign strategy.',
+    services: ['Local business marketing', 'Store promotions', 'Product creatives', 'Social media management', 'Local lead generation', 'Promotional offers', 'Paid advertising', 'Brand visibility', 'Google Business Profile', 'Campaign strategy'],
+    href: '/industries/retail-marketing/',
+  },
+  {
+    id: 'ecommerce',
+    name: 'E-commerce',
+    description: 'Performance marketing, product ad creatives, shopping campaigns, retention strategies, conversion rate optimization, email marketing, WhatsApp campaigns, and customer lifecycle management.',
+    services: ['Performance marketing', 'Product ad creatives', 'Shopping campaigns', 'Retention strategies', 'CRO', 'Email marketing', 'WhatsApp campaigns', 'Lifecycle management'],
+    href: '/industries/ecommerce-marketing/',
+  },
+  {
+    id: 'startup',
+    name: 'Startups & New Brands',
+    description: 'Brand positioning, market entry strategy, paid advertising funnels, growth consulting, investor-ready marketing, content strategy, and scalable marketing frameworks.',
+    services: ['Brand positioning', 'Market entry strategy', 'Paid advertising funnels', 'Growth consulting', 'Investor-ready marketing', 'Content strategy', 'Scalable frameworks'],
+    href: '/industries/startup-marketing/',
+  },
+];
+
+const futureIndustries = [
+  'Real Estate Marketing',
+  'Education & Coaching',
+  'Hospitality & Tourism',
+  'Salons & Beauty',
+  'Professional Services',
+];
+---
+
+<Layout title="Industries - Nextvin Marketing Solutions" description="Industry-specific marketing solutions for fitness centers, restaurants, healthcare clinics, retail businesses, e-commerce stores, and startups across India.">
+  <section class="py-20 pt-32">
+    <div class="container mx-auto px-6 max-w-5xl">
+      <h1 class="text-4xl md:text-5xl font-bold mb-6 text-white text-center">
+        Marketing Built Around Your Business
+      </h1>
+      <p class="text-brand-gray text-lg mb-12 text-center max-w-2xl mx-auto">
+        Every industry has a different audience, different challenges and different opportunities.
+        We adapt our marketing approach to the way your business operates.
+      </p>
+
+      <div class="space-y-8">
+        {industries.map((industry) => (
+          <article
+            key={industry.id}
+            class="card border border-brand-border hover:border-brand-blue transition-all duration-300"
+          >
+            <div class="p-6 md:p-8">
+              <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                <div class="flex-1">
+                  <h2 class="text-2xl md:text-3xl font-bold mb-3 text-white">{industry.name}</h2>
+                  <p class="text-brand-gray text-lg mb-4 leading-relaxed">{industry.description}</p>
+                  <div class="flex flex-wrap gap-2">
+                    {industry.services.map((service) => (
+                      <span
+                        key={service}
+                        class="px-3 py-1 bg-brand-muted rounded-full text-xs text-brand-gray border border-brand-border"
+                      >
+                        {service}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <a
+                  href={industry.href}
+                  class="btn-primary whitespace-nowrap mt-4 md:mt-0"
+                >
+                  Explore Services
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-16 pt-12 border-t border-brand-border">
+        <h2 class="text-2xl md:text-3xl font-bold mb-6 text-white text-center">
+          Coming Soon
+        </h2>
+        <p class="text-brand-gray text-lg mb-8 text-center max-w-2xl mx-auto">
+          We're continuously expanding our industry expertise. These sectors are in our roadmap:
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          {futureIndustries.map((ind) => (
+            <div
+              key={ind}
+              class="p-6 bg-brand-dark rounded-xl border border-brand-border text-center opacity-70"
+            >
+              <span class="text-brand-gray">{ind}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/contact/" class="btn-primary text-lg py-3 px-8 inline-block">
+          FIND YOUR INDUSTRY SOLUTION
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

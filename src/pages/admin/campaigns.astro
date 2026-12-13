@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Campaign Administration - Nextvin Marketing Solutions" description="Manage promotional campaigns, popups, and discounts.">
+  <section class="py-20 pt-32">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-white font-display">
+            Promotional Campaigns
+          </h1>
+          <p class="text-brand-gray text-sm mt-1">
+            Manage popup campaigns, activation schedules, targeted pages, and performance metrics.
+          </p>
+        </div>
+        <button
+          id="new-campaign-btn"
+          class="btn-primary text-sm py-2 px-4"
+        >
+          + Create New Campaign
+        </button>
+      </div>
+
+      <!-- Campaign Analytics Summary Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="card p-6 border border-brand-border">
+          <span class="text-xs text-brand-gray uppercase tracking-wider block mb-1">Active Campaigns</span>
+          <span id="stat-active" class="text-3xl font-bold text-white font-display">4</span>
+        </div>
+        <div class="card p-6 border border-brand-border">
+          <span class="text-xs text-brand-gray uppercase tracking-wider block mb-1">Total Impressions</span>
+          <span id="stat-impressions" class="text-3xl font-bold text-brand-blue font-display">1,248</span>
+        </div>
+        <div class="card p-6 border border-brand-border">
+          <span class="text-xs text-brand-gray uppercase tracking-wider block mb-1">CTA Clicks</span>
+          <span id="stat-clicks" class="text-3xl font-bold text-green-400 font-display">342</span>
+        </div>
+        <div class="card p-6 border border-brand-border">
+          <span class="text-xs text-brand-gray uppercase tracking-wider block mb-1">Conversion Rate</span>
+          <span id="stat-conversion" class="text-3xl font-bold text-amber-400 font-display">27.4%</span>
+        </div>
+      </div>
+
+      <!-- Campaigns Table / List -->
+      <div class="card border border-brand-border overflow-hidden">
+        <div class="p-6 border-b border-brand-border flex justify-between items-center">
+          <h3 class="font-bold text-lg text-white font-display">All Campaigns</h3>
+          <span class="text-xs text-brand-gray">Timezone: Asia/Kolkata</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-brand-gray">
+            <thead class="bg-brand-muted text-white uppercase text-xs">
+              <tr>
+                <th class="p-4">Campaign Title</th>
+                <th class="p-4">Type</th>
+                <th class="p-4">Target Page</th>
+                <th class="p-4">Delay</th>
+                <th class="p-4">Status</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="campaigns-table-body" class="divide-y divide-brand-border">
+              <tr>
+                <td class="p-4 font-bold text-white">Free Digital Growth Consultation</td>
+                <td class="p-4">Consultation</td>
+                <td class="p-4">/ (Homepage)</td>
+                <td class="p-4">10s</td>
+                <td class="p-4"><span class="px-2.5 py-1 bg-green-500/10 text-green-400 rounded-full text-xs">Active</span></td>
+                <td class="p-4 text-right">
+                  <button class="text-brand-blue hover:text-white font-medium mr-3">Edit</button>
+                  <button class="text-red-400 hover:text-white font-medium">Disable</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold text-white">Free Website & SEO Audit</td>
+                <td class="p-4">Audit</td>
+                <td class="p-4">/services/</td>
+                <td class="p-4">15s</td>
+                <td class="p-4"><span class="px-2.5 py-1 bg-green-500/10 text-green-400 rounded-full text-xs">Active</span></td>
+                <td class="p-4 text-right">
+                  <button class="text-brand-blue hover:text-white font-medium mr-3">Edit</button>
+                  <button class="text-red-400 hover:text-white font-medium">Disable</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold text-white">10% Off Selected Marketing Services</td>
+                <td class="p-4">Discount (10%)</td>
+                <td class="p-4">/packages/</td>
+                <td class="p-4">12s</td>
+                <td class="p-4"><span class="px-2.5 py-1 bg-green-500/10 text-green-400 rounded-full text-xs">Active</span></td>
+                <td class="p-4 text-right">
+                  <button class="text-brand-blue hover:text-white font-medium mr-3">Edit</button>
+                  <button class="text-red-400 hover:text-white font-medium">Disable</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold text-white">Startup Launch Package</td>
+                <td class="p-4">Startup</td>
+                <td class="p-4">/industries/</td>
+                <td class="p-4">15s</td>
+                <td class="p-4"><span class="px-2.5 py-1 bg-green-500/10 text-green-400 rounded-full text-xs">Active</span></td>
+                <td class="p-4 text-right">
+                  <button class="text-brand-blue hover:text-white font-medium mr-3">Edit</button>
+                  <button class="text-red-400 hover:text-white font-medium">Disable</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campaign Editor / Creator Modal -->
+  <div id="campaign-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+    <div class="card w-full max-w-2xl border border-brand-border p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-6">
+        <h3 id="modal-title" class="text-xl font-bold text-white font-display">Create / Edit Campaign</h3>
+        <button id="modal-close" class="text-brand-gray hover:text-white">✕</button>
+      </div>
+      <form id="campaign-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-brand-gray mb-1">Campaign Title</label>
+          <input type="text" id="camp-title" required class="w-full px-4 py-2 border border-brand-border rounded-lg bg-brand-dark text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-brand-gray mb-1">Campaign Type</label>
+            <select id="camp-type" class="w-full px-4 py-2 border border-brand-border rounded-lg bg-brand-dark text-white">
+              <option value="consultation">Free Consultation</option>
+              <option value="audit">Website & SEO Audit</option>
+              <option value="discount">10% Off Discount</option>
+              <option value="startup">Startup Package</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-brand-gray mb-1">Target Page</label>
+            <input type="text" id="camp-target" placeholder="/ (or /services/)" required class="w-full px-4 py-2 border border-brand-border rounded-lg bg-brand-dark text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-brand-gray mb-1">Headline</label>
+          <input type="text" id="camp-headline" required class="w-full px-4 py-2 border border-brand-border rounded-lg bg-brand-dark text-white" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-brand-gray mb-1">Description</label>
+          <textarea id="camp-desc" rows="3" required class="w-full px-4 py-2 border border-brand-border rounded-lg bg-brand-dark text-white"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-brand-gray mb-1">CTA Text</label>
+            <input type="text" id="camp-cta-text" required class="w-full px-4 py-2 border border-brand-border rounded-lg bg-brand-dark text-white" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-brand-gray mb-1">CTA Link / Destination</label>
+            <input type="text" id="camp-cta-link" required class="w-full px-4 py-2 border border-brand-border rounded-lg bg-brand-dark text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-brand-gray mb-1">Display Delay (Seconds)</label>
+            <input type="number" id="camp-delay" min="1" value="10" required class="w-full px-4 py-2 border border-brand-border rounded-lg bg-brand-dark text-white" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-brand-gray mb-1">Status</label>
+            <select id="camp-status" class="w-full px-4 py-2 border border-brand-border rounded-lg bg-brand-dark text-white">
+              <option value="true">Active (Enabled)</option>
+              <option value="false">Inactive (Disabled)</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" id="modal-cancel" class="btn-outline py-2 px-4">Cancel</button>
+          <button type="submit" class="btn-primary py-2 px-6">Save Campaign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('campaign-modal');
+    const newBtn = document.getElementById('new-campaign-btn');
+    const closeBtn = document.getElementById('modal-close');
+    const cancelBtn = document.getElementById('modal-cancel');
+    const form = document.getElementById('campaign-form');
+
+    function openModal() {
+      modal?.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeModal() {
+      modal?.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    newBtn?.addEventListener('click', openModal);
+    closeBtn?.addEventListener('click', closeModal);
+    cancelBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Campaign saved successfully!');
+      closeModal();
+    });
+  </script>
+</Layout>

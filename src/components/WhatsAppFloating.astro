@@ -1,0 +1,33 @@
+---
+const whatsappUrl = 'https://wa.me/917288993594?text=Hello%20Nextvin%20Team%2C%20I%20am%20interested%20in%20your%20marketing%20services.';
+---
+
+<a
+  href={whatsappUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fixed bottom-6 right-6 z-50 animate-float-whatsapp group flex items-center gap-3.5 py-2 px-3 sm:px-4 sm:py-2.5 bg-brand-dark/95 backdrop-blur-md border border-brand-border hover:border-[#25D366]/60 rounded-full shadow-2xl hover:shadow-[0_0_25px_rgba(37,211,102,0.25)] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#25D366]"
+  aria-label="Chat with Nextvin on WhatsApp"
+>
+  <!-- WhatsApp Logo inside green circle -->
+  <div class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 bg-[#25D366] rounded-full text-white shadow-md shrink-0 group-hover:scale-105 transition-transform">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.454.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+      <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5.011L.292 21.707a.5.5 0 00.68.236l2.457-2.457a.5.5 0 00.154-.154l1.807-5.214C6.47 19.513 8.179 20 12 20c5.523 0 10-4.477 10-10S17.523 2 12 2z" clip-rule="evenodd"/>
+    </svg>
+  </div>
+
+  <!-- Text on Right (Desktop & Responsive) -->
+  <div class="hidden sm:block text-left pr-1 min-w-0">
+    <span class="block text-xs text-brand-gray font-medium leading-none">Need help?</span>
+    <span class="block text-sm font-bold text-[#25D366] font-display mt-0.5 leading-tight">Ask now!</span>
+  </div>
+
+  <!-- Small Arrow Up Right Indicator -->
+  <div class="hidden sm:block text-brand-gray group-hover:text-[#25D366] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 pr-1">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </div>
+</a>
